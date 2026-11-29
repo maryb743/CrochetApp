@@ -41,7 +41,8 @@ import com.example.crochetapp.viewmodel.ProjectViewModel
 import com.example.crochetapp.components.AddProjectForm
 import com.example.crochetapp.data.local.ProjectEntity
 import androidx.compose.runtime.remember
-
+import androidx.compose.ui.res.stringResource
+import com.example.crochetapp.R
 @Composable
 //navigation, adding new proj and selecting
 fun ProjectsScreen(
@@ -151,7 +152,7 @@ fun ProjectsScreen(
                 Icon(
 
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back"
+                    contentDescription = stringResource(R.string.back)
 
                 )
 
@@ -172,7 +173,7 @@ fun ProjectsScreen(
                 Icon(
 
                     Icons.Default.Add,
-                    contentDescription = "Add project"
+                    stringResource(R.string.add_project)
 
                 )
             }
@@ -194,7 +195,9 @@ fun ProjectsScreen(
 
             placeholder = {
 
-                Text("Search your projects...")
+
+                    Text(stringResource(R.string.search_projects))
+
 
             },
 

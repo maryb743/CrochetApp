@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">CrochetApp</string>
+
+    <!-- Navigation -->
+    <string name="home">Baile</string>
+    <string name="projects">Mo Thionscadail</string>
+    <string name="inspiration">Inspioráid</string>
+    <string name="profile">Próifíl</string>
+    <string name="back">Ar ais</string>
+    <string name="search_projects">Cuardaigh do thionscadail...</string>
+    <!-- Home screen -->
+    <string name="home_heading">Cad atá á dhéanamh againn inniu?</string>
+
+    <!-- Projects screen -->
+    <string name="add_project">Cuir Tionscadal Leis</string>
+    <string name="project_name">Ainm an Tionscadail</string>
+    <string name="description">Cur Síos</string>
+    <string name="yarn">Snáth</string>
+    <string name="hook_size">Méid an Chrúca</string>
+    <string name="status">Stádas</string>
+    <string name="save">Sábháil</string>
+    <string name="delete">Scrios</string>
+    <string name="edit">Cuir in Eagar</string>
+    <string name="cancel">Cealaigh</string>
+
+    <!-- Inspiration screen -->
+    <string name="search">Cuardaigh</string>
+
+    <!-- Profile screen -->
+    <string name="profile_locked">Tá do phróifíl faoi ghlas</string>
+    <string name="unlock_profile">Díghlasáil an Phróifíl</string>
+    <string name="crochet_journey">Mo thuras cróiseála</string>
+    <string name="journey_subtitle">Féach ar an méid atá cruthaithe agat!</string>
+    <string name="total_projects">Tionscadail</string>
+    <string name="completed">Críochnaithe</string>
+    <string name="in_progress">Ar siúl</string>
+    <string name="overall_progress">Dul chun cinn foriomlán</string>
+    <string name="progress_percentage">%1$d%% críochnaithe</string>
+    <string name="profile_message">Tá gach lúb tábhachtach</string>
+</resources>

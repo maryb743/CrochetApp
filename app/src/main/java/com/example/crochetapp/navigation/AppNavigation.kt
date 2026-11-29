@@ -10,6 +10,8 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteColors
+import androidx.compose.ui.res.stringResource
+import com.example.crochetapp.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,16 +77,12 @@ fun AppNavigation(projectViewModel: ProjectViewModel) {
                         Icon(
 
                             imageVector = destination.icon,
-                            contentDescription = destination.label
+                            contentDescription = stringResource(destination.label)
 
                         )
                     },
 
-                    label = {
-
-                        Text(destination.label)
-
-                    },
+                    label = { Text(stringResource(destination.label)) },
 
                     //highlights select screen
                     selected = currentDestination == destination,

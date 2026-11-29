@@ -1,3 +1,41 @@
 <resources>
     <string name="app_name">CrochetApp</string>
+
+    <!-- Navigation -->
+    <string name="home">Home</string>
+    <string name="projects">My Projects</string>
+    <string name="inspiration">Inspiration</string>
+    <string name="profile">Profile</string>
+    <string name="back">Back</string>
+    <string name="search_projects">Search your projects...</string>
+    <!-- Home screen -->
+    <string name="home_heading">What are we making today?</string>
+
+    <!-- Projects screen -->
+    <string name="add_project">Add Project</string>
+    <string name="project_name">Project Name</string>
+    <string name="description">Description</string>
+    <string name="yarn">Yarn</string>
+    <string name="hook_size">Hook Size</string>
+    <string name="status">Status</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Inspiration screen -->
+    <string name="search">Search</string>
+
+    <!-- Profile screen -->
+    <string name="profile_locked">Your profile is locked</string>
+    <string name="unlock_profile">Unlock Profile</string>
+    <string name="crochet_journey">My crochet journey</string>
+    <string name="journey_subtitle">Look how much you have created!</string>
+    <string name="total_projects">Projects</string>
+    <string name="completed">Completed</string>
+    <string name="in_progress">In progress</string>
+    <string name="overall_progress">Overall progress</string>
+    <string name="progress_percentage">%1$d%% completed</string>
+    <string name="profile_message">Knit happens</string>
 </resources>
+
