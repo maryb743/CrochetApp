@@ -1,7 +1,7 @@
 package com.example.crochetapp
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,7 +22,7 @@ import com.example.crochetapp.data.local.AppDatabase
 import com.example.crochetapp.data.repository.ProjectRepository
 import com.example.crochetapp.viewmodel.ProjectViewModel
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
 
     // Initialise the Room database
     private val database by lazy {

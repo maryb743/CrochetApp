@@ -141,7 +141,9 @@ fun AppNavigation(projectViewModel: ProjectViewModel) {
                 AppDestinations.INSPIRATION -> InspirationScreen()
 
                 //profile screen(tbadded)
-                AppDestinations.PROFILE -> ProfileScreen()
+                AppDestinations.PROFILE -> ProfileScreen(
+                    projectViewModel = projectViewModel
+                )
 
             }
 

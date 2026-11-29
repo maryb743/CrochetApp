@@ -1,14 +1,179 @@
 package com.example.crochetapp.screens
 
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-//colour imports
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
+import androidx.fragment.app.FragmentActivity
+import com.example.crochetapp.authentication.BiometricHelper
+import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.crochetapp.viewmodel.ProjectViewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.statusBarsPadding
+
+// Colour imports
 import com.example.crochetapp.ui.theme.Jasmine
 import com.example.crochetapp.ui.theme.TeaRose
 import com.example.crochetapp.ui.theme.Oleander
 import com.example.crochetapp.ui.theme.Willow
 import com.example.crochetapp.ui.theme.Primula
+
 @Composable
-fun ProfileScreen() {
-    Text("Me!")
+fun ProfileScreen(projectViewModel: ProjectViewModel) {
+
+    //current activity for biometric authentication
+    val context = LocalContext.current
+    val activity = context as FragmentActivity
+
+    //creates the biometric helper
+    val biometricHelper = remember { BiometricHelper() }
+
+    //stores if the user has authenticated
+    var isAuthenticated by remember { mutableStateOf(false) }
+
+    //authentication error messages
+    var errorMessage by remember { mutableStateOf("") }
+
+    //saved crochet projects
+    val projects = projectViewModel.allProjects.collectAsState(
+        initial = emptyList()
+    ).value
+
+    //calculates project statistics
+    val totalProjects = projects.size
+
+    val completedProjects = projects.count {
+
+        it.status == "Completed"
+
+    }
+
+    val inProgressProjects = projects.count {
+
+        it.status == "In Progress"
+    }
+
+    //percentage of completed projects
+    val progress = if (totalProjects > 0) {
+
+        completedProjects.toFloat() / totalProjects
+
+    } else {
+
+        0f
+
+    }
+
+    val progressPercentage = (progress * 100).toInt()
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Jasmine)
+            .statusBarsPadding()
+            .padding(16.dp)
+    ) {
+
+        if (!isAuthenticated) {
+
+            Text("Your profile is locked")
+
+            Button(
+
+                onClick = {
+
+                    biometricHelper.authenticate(
+                        activity = activity,
+                        onSuccess = {
+
+                            isAuthenticated = true
+                            errorMessage = ""
+
+                        },
+
+                        onError = { error ->
+                            errorMessage = error
+
+                        }
+                    )
+                }
+            ) {
+
+                Text("Unlock Profile")
+
+            }
+
+            Text(errorMessage)
+
+        } else {
+
+            Text("$progressPercentage% completed")
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(12.dp),
+                color = Willow,
+                trackColor = Primula
+            )
+
+            Text("Knit happens")
+        }
+
+        }
+
+        }
+
+
+
+// Reusable card for displaying project statistics
+@Composable
+fun StatisticCard(
+    title: String,
+    number: Int,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Primula
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = number.toString(),
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                text = title,
+                fontSize = 12.sp
+            )
+        }
+    }
 }

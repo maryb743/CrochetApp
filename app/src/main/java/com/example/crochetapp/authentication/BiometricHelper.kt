@@ -1,0 +1,76 @@
+package com.example.crochetapp.authentication
+
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
+import androidx.biometric.BiometricManager
+class BiometricHelper {
+
+    fun authenticate(
+
+        activity: FragmentActivity,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+
+    ) {
+
+        //runs authentication callbacks
+        val executor = ContextCompat.getMainExecutor(activity)
+
+        //creates the biometric authentication prompt
+        val biometricPrompt = BiometricPrompt(
+
+            activity,
+            executor,
+            object : BiometricPrompt.AuthenticationCallback() {
+
+                //authentication successful
+                override fun onAuthenticationSucceeded(
+
+                    result: BiometricPrompt.AuthenticationResult
+
+                ) {
+
+                    super.onAuthenticationSucceeded(result)
+                    onSuccess()
+
+                }
+
+                //authentication error
+                override fun onAuthenticationError(
+
+                    errorCode: Int,
+                    errString: CharSequence
+
+                ) {
+
+                    super.onAuthenticationError(errorCode, errString)
+                    onError(errString.toString())
+
+                }
+
+                // Called when a fingerprint is not recognised
+                override fun onAuthenticationFailed() {
+
+                    super.onAuthenticationFailed()
+                    onError("Fingerprint not recognised")
+
+                }
+            }
+        )
+
+        //authentication dialog
+        val promptInfo = BiometricPrompt.PromptInfo.Builder()
+            .setTitle("Unlock Profile")
+            .setSubtitle("Authenticate to access your crochet profile")
+            .setAllowedAuthenticators(
+                BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                        BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            )
+            .build()
+
+        //displays the authentication dialog
+        biometricPrompt.authenticate(promptInfo)
+
+    }
+}
