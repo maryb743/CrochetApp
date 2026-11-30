@@ -122,7 +122,76 @@ fun ProfileScreen(projectViewModel: ProjectViewModel) {
             Text(errorMessage)
 
         } else {
-            Text(stringResource(R.string.progress_percentage, progressPercentage))
+
+            Text(
+
+                text = stringResource(R.string.crochet_journey),
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold
+
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+
+                text = stringResource(R.string.journey_subtitle),
+                fontSize = 14.sp
+
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Row(
+
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+
+            ) {
+
+                StatisticCard(
+
+                    title = stringResource(R.string.total_projects),
+                    number = totalProjects,
+                    modifier = Modifier.weight(1f)
+
+                )
+
+                StatisticCard(
+
+                    title = stringResource(R.string.completed),
+                    number = completedProjects,
+                    modifier = Modifier.weight(1f)
+
+                )
+
+                StatisticCard(
+
+                    title = stringResource(R.string.in_progress),
+                    number = inProgressProjects,
+                    modifier = Modifier.weight(1f)
+
+                )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+
+                text = stringResource(R.string.overall_progress),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(stringResource(
+
+                R.string.progress_percentage,
+                progressPercentage
+
+            ))
 
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -135,7 +204,12 @@ fun ProfileScreen(projectViewModel: ProjectViewModel) {
                 trackColor = Primula
             )
 
-            Text(stringResource(R.string.profile_message))
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = stringResource(R.string.profile_message),
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
         }
 
         }

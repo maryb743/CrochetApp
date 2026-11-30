@@ -37,6 +37,7 @@
     <string name="search">Search</string>
     <string name="search_inspiration">Search for inspiration...</string>
     <string name="try_again">Try again</string>
+    <string name="inspiration_error">Unable to load inspiration</string>
     <!-- Profile screen -->
     <string name="profile_locked">Your profile is locked</string>
     <string name="unlock_profile">Unlock Profile</string>
@@ -49,6 +50,9 @@
     <string name="progress_percentage">%1$d%% completed</string>
     <string name="profile_message">Hope you\'re hooked!</string>
 
+    <!-- Authentication -->
+    <string name="authentication_subtitle">Authenticate to access your crochet profile</string>
+    <string name="fingerprint_not_recognised">Fingerprint not recognised</string>
 
 </resources>
 

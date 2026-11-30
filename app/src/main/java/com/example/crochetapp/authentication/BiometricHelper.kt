@@ -4,6 +4,7 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.biometric.BiometricManager
+import com.example.crochetapp.R
 class BiometricHelper {
 
     fun authenticate(
@@ -53,7 +54,7 @@ class BiometricHelper {
                 override fun onAuthenticationFailed() {
 
                     super.onAuthenticationFailed()
-                    onError("Fingerprint not recognised")
+                    onError(activity.getString(R.string.fingerprint_not_recognised))
 
                 }
             }
@@ -61,8 +62,8 @@ class BiometricHelper {
 
         //authentication dialog
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Unlock Profile")
-            .setSubtitle("Authenticate to access your crochet profile")
+            .setTitle(activity.getString(R.string.unlock_profile))
+            .setSubtitle(activity.getString(R.string.authentication_subtitle))
             .setAllowedAuthenticators(
                 BiometricManager.Authenticators.BIOMETRIC_STRONG or
                         BiometricManager.Authenticators.DEVICE_CREDENTIAL

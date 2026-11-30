@@ -121,8 +121,8 @@ fun InspirationScreen() {
 
         } else if (errorMessage.isNotEmpty()) {
 
-            //display an error if the network request fails
-            Text(errorMessage)
+//display an error if the network request fails
+            Text(stringResource(R.string.inspiration_error))
 
             Button(
                 onClick = {

@@ -37,6 +37,7 @@
     <string name="search">Cuardaigh</string>
     <string name="search_inspiration">Cuardaigh inspioráid...</string>
     <string name="try_again">Bain triail eile as</string>
+    <string name="inspiration_error">Ní féidir inspioráid a luchtú</string>
     <!-- Profile screen -->
     <string name="profile_locked">Tá do phróifíl faoi ghlas</string>
     <string name="unlock_profile">Díghlasáil an Phróifíl</string>
@@ -48,4 +49,9 @@
     <string name="overall_progress">Dul chun cinn foriomlán</string>
     <string name="progress_percentage">%1$d%% críochnaithe</string>
     <string name="profile_message">Tá súil agam go bhfuil tú gafa!</string>
+
+    <!-- Authentication -->
+    <string name="authentication_subtitle">Fíordheimhnigh chun rochtain a fháil ar do phróifíl cróiseála</string>
+    <string name="fingerprint_not_recognised">Níor aithníodh an méarlorg</string>
+
 </resources>
