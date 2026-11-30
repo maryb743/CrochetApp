@@ -10,8 +10,18 @@
     <string name="search_projects">Cuardaigh do thionscadail...</string>
     <!-- Home screen -->
     <string name="home_heading">Cad atá á dhéanamh againn inniu?</string>
-
+    <string name="open_profile">Oscail an phróifíl</string>
+    <string name="current_project">Tionscadal Reatha</string>
+    <string name="hat">Hata</string>
+    <string name="rows_completed">%1$d as %2$d sraith críochnaithe</string>
+    <string name="continue_project">Lean leis an tionscadal</string>
+    <string name="new_project">Tionscadal Nua +</string>
+    <string name="row_counter">Áiritheoir Sraitheanna</string>
     <!-- Projects screen -->
+    <string name="details">Sonraí</string>
+    <string name="new_crochet_project">Tionscadal cróiseála nua</string>
+    <string name="edit_crochet_project">Cuir an tionscadal cróiseála in eagar</string>
+    <string name="save_project">Sábháil an tionscadal</string>
     <string name="add_project">Cuir Tionscadal Leis</string>
     <string name="project_name">Ainm an Tionscadail</string>
     <string name="description">Cur Síos</string>
@@ -25,7 +35,8 @@
 
     <!-- Inspiration screen -->
     <string name="search">Cuardaigh</string>
-
+    <string name="search_inspiration">Cuardaigh inspioráid...</string>
+    <string name="try_again">Bain triail eile as</string>
     <!-- Profile screen -->
     <string name="profile_locked">Tá do phróifíl faoi ghlas</string>
     <string name="unlock_profile">Díghlasáil an Phróifíl</string>
@@ -36,5 +47,5 @@
     <string name="in_progress">Ar siúl</string>
     <string name="overall_progress">Dul chun cinn foriomlán</string>
     <string name="progress_percentage">%1$d%% críochnaithe</string>
-    <string name="profile_message">Tá gach lúb tábhachtach</string>
+    <string name="profile_message">Tá súil agam go bhfuil tú gafa!</string>
 </resources>

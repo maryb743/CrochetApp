@@ -10,7 +10,8 @@ import androidx.compose.ui.unit.dp
 import com.example.crochetapp.data.local.ProjectEntity
 import com.example.crochetapp.ui.theme.Jasmine
 import com.example.crochetapp.ui.theme.Willow
-
+import androidx.compose.ui.res.stringResource
+import com.example.crochetapp.R
 @Composable
 fun AddProjectForm(
     existingProject: ProjectEntity? = null,
@@ -48,9 +49,9 @@ fun AddProjectForm(
         title = {
             Text(
                 if (existingProject == null)
-                    "New crochet project"
+                    stringResource(R.string.new_crochet_project)
                 else
-                    "Edit crochet project"
+                    stringResource(R.string.edit_crochet_project)
             )
         },
         text = {
@@ -69,7 +70,7 @@ fun AddProjectForm(
 
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Project name") }
+                    label = { Text(stringResource(R.string.project_name)) }
 
                 )
 
@@ -77,7 +78,7 @@ fun AddProjectForm(
 
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Description") }
+                    label = { Text(stringResource(R.string.description)) }
 
                 )
 
@@ -85,7 +86,7 @@ fun AddProjectForm(
 
                     value = yarn,
                     onValueChange = { yarn = it },
-                    label = { Text("Yarn") }
+                    label = { Text(stringResource(R.string.yarn)) }
 
                 )
 
@@ -93,7 +94,7 @@ fun AddProjectForm(
 
                     value = hookSize,
                     onValueChange = { hookSize = it },
-                    label = { Text("Hook size") }
+                    label = { Text(stringResource(R.string.hook_size)) }
 
                 )
 
@@ -101,7 +102,7 @@ fun AddProjectForm(
 
                     value = status,
                     onValueChange = { status = it },
-                    label = { Text("Status") }
+                    label = { Text(stringResource(R.string.status)) }
 
                 )
             }
@@ -134,7 +135,7 @@ fun AddProjectForm(
                 }
             ) {
 
-                Text("Save project")
+                Text(stringResource(R.string.save_project))
             }
         },
 
@@ -145,14 +146,14 @@ fun AddProjectForm(
                 if (existingProject != null) {
                     TextButton(onClick = onDelete) {
                         Text(
-                            "Delete",
+                            stringResource(R.string.delete),
                             color = MaterialTheme.colorScheme.error
                         )
                     }
                 }
 
                 TextButton(onClick = onDismiss) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         }

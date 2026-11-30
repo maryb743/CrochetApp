@@ -25,7 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.statusBarsPadding
-
+import androidx.compose.ui.res.stringResource
+import com.example.crochetapp.R
 // Colour imports
 import com.example.crochetapp.ui.theme.Jasmine
 import com.example.crochetapp.ui.theme.TeaRose
@@ -91,7 +92,7 @@ fun ProfileScreen(projectViewModel: ProjectViewModel) {
 
         if (!isAuthenticated) {
 
-            Text("Your profile is locked")
+            Text(stringResource(R.string.profile_locked))
 
             Button(
 
@@ -114,15 +115,14 @@ fun ProfileScreen(projectViewModel: ProjectViewModel) {
                 }
             ) {
 
-                Text("Unlock Profile")
+                Text(stringResource(R.string.unlock_profile))
 
             }
 
             Text(errorMessage)
 
         } else {
-
-            Text("$progressPercentage% completed")
+            Text(stringResource(R.string.progress_percentage, progressPercentage))
 
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -135,7 +135,7 @@ fun ProfileScreen(projectViewModel: ProjectViewModel) {
                 trackColor = Primula
             )
 
-            Text("Knit happens")
+            Text(stringResource(R.string.profile_message))
         }
 
         }

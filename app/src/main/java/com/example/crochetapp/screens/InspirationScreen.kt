@@ -40,7 +40,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.Color
 import com.example.crochetapp.ui.theme.Cornflower
 import com.example.crochetapp.ui.theme.Iris
-
+import androidx.compose.ui.res.stringResource
+import com.example.crochetapp.R
 
 @Composable
 fun InspirationScreen() {
@@ -88,7 +89,7 @@ fun InspirationScreen() {
             onValueChange = { searchText = it },
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
-                Text("Search for inspiration...")
+                Text(stringResource(R.string.search_inspiration))
             },
 
             leadingIcon = {
@@ -131,7 +132,7 @@ fun InspirationScreen() {
                     containerColor = Iris
                 )
             ) {
-                Text("Try again")
+                Text(stringResource(R.string.try_again))
             }
 
         } else {

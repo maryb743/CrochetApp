@@ -111,7 +111,7 @@ fun HomeScreen(
                     Image(
 
                         painter = painterResource(R.drawable.profile_icon),
-                        contentDescription = "Open profile",
+                        stringResource(R.string.open_profile),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
 
@@ -140,15 +140,15 @@ fun HomeScreen(
                 ) {
                     Text(
 
-                        text = "Current Project",
+                        stringResource(R.string.current_project),
                         fontWeight = FontWeight.Bold,
                         fontSize = 20.sp
 
                     )
 
-                    Text("Hat")
+                    stringResource(R.string.hat)
 
-                    Text("12 of 20 rows completed")
+                    stringResource(R.string.rows_completed, 12, 20)
 
                     LinearProgressIndicator(
 
@@ -171,7 +171,7 @@ fun HomeScreen(
 
                     ) {
 
-                        Text("Continue Project")
+                        stringResource(R.string.continue_project)
 
                     }
                 }
@@ -186,7 +186,7 @@ fun HomeScreen(
             ) {
                 HomeActionCard(
 
-                    title = "New Project +",
+                    stringResource(R.string.new_project),
                     modifier = Modifier.weight(1f),
                     onClick = onNewProject
 
@@ -194,7 +194,7 @@ fun HomeScreen(
 
                 HomeActionCard(
 
-                    title = "Row Counter",
+                    stringResource(R.string.row_counter),
                     modifier = Modifier.weight(1f),
                     onClick = onRowCounter
 

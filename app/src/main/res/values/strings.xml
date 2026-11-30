@@ -10,8 +10,18 @@
     <string name="search_projects">Search your projects...</string>
     <!-- Home screen -->
     <string name="home_heading">What are we making today?</string>
-
+    <string name="open_profile">Open profile</string>
+    <string name="current_project">Current Project</string>
+    <string name="hat">Hat</string>
+    <string name="rows_completed">%1$d of %2$d rows completed</string>
+    <string name="continue_project">Continue Project</string>
+    <string name="new_project">New Project +</string>
+    <string name="row_counter">Row Counter</string>
     <!-- Projects screen -->
+    <string name="details">Details</string>
+    <string name="new_crochet_project">New crochet project</string>
+    <string name="edit_crochet_project">Edit crochet project</string>
+    <string name="save_project">Save project</string>
     <string name="add_project">Add Project</string>
     <string name="project_name">Project Name</string>
     <string name="description">Description</string>
@@ -25,7 +35,8 @@
 
     <!-- Inspiration screen -->
     <string name="search">Search</string>
-
+    <string name="search_inspiration">Search for inspiration...</string>
+    <string name="try_again">Try again</string>
     <!-- Profile screen -->
     <string name="profile_locked">Your profile is locked</string>
     <string name="unlock_profile">Unlock Profile</string>
@@ -36,6 +47,8 @@
     <string name="in_progress">In progress</string>
     <string name="overall_progress">Overall progress</string>
     <string name="progress_percentage">%1$d%% completed</string>
-    <string name="profile_message">Knit happens</string>
+    <string name="profile_message">Hope you\'re hooked!</string>
+
+
 </resources>
 
