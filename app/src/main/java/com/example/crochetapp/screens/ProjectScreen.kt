@@ -233,9 +233,15 @@ fun ProjectsScreen(
         ) {
             items(searchedProjects, key = { it.id }) { project ->
                 ProjectCard(
+
                     projectName = project.name,
+                    completedRows = project.completedRows,
+                    totalRows = project.totalRows,
+
                     onDetailsClick = {
+
                         selectedProject = project
+
                     }
                 )
             }

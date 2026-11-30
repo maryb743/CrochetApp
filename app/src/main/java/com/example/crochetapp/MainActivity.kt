@@ -34,6 +34,7 @@ class MainActivity : FragmentActivity() {
             "crochet_database"
 
         )
+            //Reference: GenAi see prompt(s) (04) in report
             //upgrade from ver1 to 2 without changes
             .addMigrations(AppDatabase.MIGRATION_1_2)
             .build()
@@ -48,6 +49,7 @@ class MainActivity : FragmentActivity() {
     }
 
     //create the ViewModel
+    //reference: GenAi see prompt(s) (05) in report
     private val projectViewModel: ProjectViewModel by viewModels {
 
         viewModelFactory {

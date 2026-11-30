@@ -6,7 +6,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.biometric.BiometricManager
 import com.example.crochetapp.R
 class BiometricHelper {
-
+    //reference: GenAi see prompt(s) (01) in report
     fun authenticate(
 
         activity: FragmentActivity,

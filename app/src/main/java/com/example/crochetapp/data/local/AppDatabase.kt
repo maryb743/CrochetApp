@@ -19,6 +19,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     companion object {
 
+        //Reference: GenAi see prompt(s) (05) in report
         //updates the database without deleting existing projects
         val MIGRATION_1_2 = object : Migration(1, 2) {
 

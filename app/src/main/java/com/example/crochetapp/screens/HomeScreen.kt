@@ -20,7 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.example.crochetapp.viewmodel.ProjectViewModel
 //colour imports
 import com.example.crochetapp.ui.theme.Jasmine
 import com.example.crochetapp.ui.theme.TeaRose
@@ -32,27 +34,61 @@ import com.example.crochetapp.ui.theme.Primula
 
 //navigation between all the diff screens
 fun HomeScreen(
+
+    projectViewModel: ProjectViewModel,
     onNewProject: () -> Unit = {},
-    onRowCounter: () -> Unit = {},
     onContinueProject: () -> Unit = {},
     onProfileClick: () -> Unit = {}
+
 ) {
+
+    //get saved projects
+    //reference: GenAi see prompt(s) (07) in report
+    val projects by projectViewModel.allProjects.collectAsState(
+
+        initial = emptyList()
+
+    )
+
+    //get first unfinished project
+    val currentProject = projects.firstOrNull {
+
+        it.status != "Completed"
+
+    }
+
+//calculates the current project progress
+    val progress = if (currentProject != null &&
+        currentProject.totalRows > 0) {
+
+        (currentProject.completedRows.toFloat() /
+                currentProject.totalRows).coerceIn(0f, 1f)
+
+    } else {
+
+        0f
+
+    }
 
     //background
     Column(
+
         modifier = Modifier
             .fillMaxSize()
             .background(TeaRose)
+
     )
     {
     //spacing between screen sections
         Column(
+
             modifier = Modifier
                 .fillMaxSize()
                 .background(TeaRose)
                 .padding(12.dp),
 
             verticalArrangement = Arrangement.spacedBy(12.dp)
+
         ) {
 
             //align profile pic and welcome message
@@ -146,23 +182,54 @@ fun HomeScreen(
 
                     )
 
-                    stringResource(R.string.hat)
+//displays the current project details
+                    if (currentProject != null) {
 
-                    stringResource(R.string.rows_completed, 12, 20)
+                        Text(
 
-                    LinearProgressIndicator(
+                            text = currentProject.name,
+                            fontWeight = FontWeight.Medium
 
-                        progress = { 0.6f },
-                        modifier = Modifier.fillMaxWidth(),
-                        color = Willow,
+                        )
 
-                        trackColor = TeaRose
+                        Text(
+                            stringResource(
 
-                    )
+                                R.string.rows_completed,
+                                currentProject.completedRows,
+                                currentProject.totalRows
+
+                            )
+                        )
+
+                        LinearProgressIndicator(
+
+                            progress = { progress },
+                            modifier = Modifier.fillMaxWidth(),
+                            color = Willow,
+                            trackColor = TeaRose
+
+                        )
+
+                        Text(
+                            stringResource(
+
+                                R.string.progress_percentage,
+                                (progress * 100).toInt()
+
+                            )
+                        )
+
+                    } else {
+
+                        Text(stringResource(R.string.no_current_project))
+
+                    }
 
                     Button(
 
                         onClick = onContinueProject,
+                        enabled = currentProject != null,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Oleander,
                             contentColor = Color.Black
@@ -171,7 +238,7 @@ fun HomeScreen(
 
                     ) {
 
-                        stringResource(R.string.continue_project)
+                        Text(stringResource(R.string.continue_project))
 
                     }
                 }
@@ -192,13 +259,6 @@ fun HomeScreen(
 
                 )
 
-                HomeActionCard(
-
-                    stringResource(R.string.row_counter),
-                    modifier = Modifier.weight(1f),
-                    onClick = onRowCounter
-
-                )
             }
 
         }

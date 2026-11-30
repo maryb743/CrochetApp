@@ -27,29 +27,32 @@ class InspirationViewModel(
     }
 
     //retrieve inspiration from the repository
+    //reference: GenAi see prompt(s) (02) in report
     fun loadInspiration() {
+        fun loadInspiration() {
 
-        viewModelScope.launch {
+            viewModelScope.launch {
 
-            isLoading.value = true
-            errorMessage.value = ""
+                isLoading.value = true
+                errorMessage.value = ""
 
-            try {
+                try {
 
-                inspirationItems.value = repository.getInspiration()
+                    inspirationItems.value = repository.getInspiration()
 
-            } catch (e: CancellationException) {
+                } catch (e: CancellationException) {
 
-                throw e
+                    throw e
 
-            } catch (e: Exception) {
+                } catch (e: Exception) {
 
-                errorMessage.value = "Unable to load inspiration"
+                    errorMessage.value = "Unable to load inspiration"
 
-            } finally {
+                } finally {
 
-                isLoading.value = false
+                    isLoading.value = false
 
+                }
             }
         }
     }

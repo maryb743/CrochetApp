@@ -69,10 +69,27 @@ fun ProfileScreen(projectViewModel: ProjectViewModel) {
         it.status == "In Progress"
     }
 
-    //percentage of completed projects
+//average progress of all projects
     val progress = if (totalProjects > 0) {
 
-        completedProjects.toFloat() / totalProjects
+        projects.map { project ->
+
+            if (project.totalRows > 0) {
+
+                (project.completedRows.toFloat() / project.totalRows)
+                    .coerceIn(0f, 1f)
+
+            } else if (project.status == "Completed") {
+
+                1f
+
+            } else {
+
+                0f
+
+            }
+
+        }.average().toFloat()
 
     } else {
 

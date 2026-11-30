@@ -24,24 +24,58 @@ fun AddProjectForm(
 
 //stores new or existing project details
     var name by remember {
+
         mutableStateOf(existingProject?.name ?: "")
+
     }
 
     var description by remember {
+
         mutableStateOf(existingProject?.description ?: "")
+
     }
 
     var yarn by remember {
+
         mutableStateOf(existingProject?.yarn ?: "")
+
     }
 
     var hookSize by remember {
+
         mutableStateOf(existingProject?.hookSize ?: "")
     }
 
     var status by remember {
+
         mutableStateOf(existingProject?.status ?: "In Progress")
     }
+
+    //stores the row progress
+    var completedRows by remember {
+
+        mutableStateOf(existingProject?.completedRows?.toString() ?: "0")
+
+    }
+
+    var totalRows by remember {
+
+        mutableStateOf(existingProject?.totalRows?.toString() ?: "0")
+
+    }
+
+//converts the row values to integers
+    val completed = completedRows.toIntOrNull() ?: 0
+    val total = totalRows.toIntOrNull() ?: 0
+
+//calculates the project progress
+    val progress = if (total > 0) {
+        (completed.toFloat() / total).coerceIn(0f, 1f)
+    } else {
+        0f
+    }
+
+    val progressPercentage = (progress * 100).toInt()
 
     AlertDialog(
 
@@ -107,6 +141,46 @@ fun AddProjectForm(
                     label = { Text(stringResource(R.string.status)) }
 
                 )
+
+                //input for the total number of rows
+                OutlinedTextField(
+
+                    value = totalRows,
+                    onValueChange = { totalRows = it },
+                    label = { Text(stringResource(R.string.total_rows)) },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number
+                    )
+
+                )
+
+                //number of completed rows
+                OutlinedTextField(
+
+                    value = completedRows,
+                    onValueChange = { completedRows = it },
+                    label = { Text(stringResource(R.string.completed_rows)) },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number
+                    )
+
+                )
+
+                //current project progress
+                Text(
+                    stringResource(
+                        R.string.progress_percentage,
+                        progressPercentage
+                    )
+                )
+
+                LinearProgressIndicator(
+
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth(),
+                    color = Willow
+
+                )
             }
         },
 
@@ -114,7 +188,12 @@ fun AddProjectForm(
 
             Button(
 
-                enabled = name.isNotBlank(),
+                enabled = name.isNotBlank() &&
+                        totalRows.toIntOrNull() != null &&
+                        completedRows.toIntOrNull() != null &&
+                        total >= 0 &&
+                        completed >= 0 &&
+                        completed <= total,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Willow
 
@@ -130,7 +209,21 @@ fun AddProjectForm(
                             description = description,
                             yarn = yarn,
                             hookSize = hookSize,
-                            status = status
+
+                            //reference: GenAi see prompt(s) (06) in report
+                            status = if (total > 0) {
+
+                                if (completed == total) "Completed"
+                                else "In Progress"
+
+                            } else {
+
+                                status
+
+                            },
+
+                            completedRows = completed,
+                            totalRows = total
 
                         )
                     )

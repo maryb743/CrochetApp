@@ -116,6 +116,9 @@ fun AppNavigation(projectViewModel: ProjectViewModel) {
 
                 //home screen
                 AppDestinations.HOME -> HomeScreen(
+
+                    projectViewModel = projectViewModel,
+
                     //when profile is clicked go to profiel
                     onProfileClick = {
                         currentDestination = AppDestinations.PROFILE
@@ -124,7 +127,13 @@ fun AppNavigation(projectViewModel: ProjectViewModel) {
                     //when new project is clicked go to project
                     onNewProject = {
                         currentDestination = AppDestinations.PROJECTS
+                    },
+
+                    //when continue project is clicked go to projects
+                    onContinueProject = {
+                        currentDestination = AppDestinations.PROJECTS
                     }
+
                 )
 
                 //projectscreen

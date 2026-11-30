@@ -1,3 +1,5 @@
+<!-- reference: GenAi see prompt(s) (09) in report -->
+<!-- Irish translations provided with assistance from ChatGPT -->
 <resources>
     <string name="app_name">CrochetApp</string>
 
@@ -54,4 +56,7 @@
     <string name="authentication_subtitle">Fíordheimhnigh chun rochtain a fháil ar do phróifíl cróiseála</string>
     <string name="fingerprint_not_recognised">Níor aithníodh an méarlorg</string>
 
+    <string name="total_rows">Sraitheanna iomlána</string>
+    <string name="completed_rows">Sraitheanna críochnaithe</string>
+    <string name="no_current_project">Níl aon tionscadal reatha ann</string>
 </resources>

@@ -11,6 +11,7 @@ class InspirationApi {
     private val url = "https://raw.githubusercontent.com/maryb743/CrochetInspiration/main/inspiration.json"
 
     //retrieve and convert JSON data into inspiration items
+    // Reference: GenAi see prompt(s) (04) in report
     suspend fun getInspiration(): List<InspirationItem> {
 
         return withContext(Dispatchers.IO) {
