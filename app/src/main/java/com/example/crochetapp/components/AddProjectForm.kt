@@ -12,6 +12,8 @@ import com.example.crochetapp.ui.theme.Jasmine
 import com.example.crochetapp.ui.theme.Willow
 import androidx.compose.ui.res.stringResource
 import com.example.crochetapp.R
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 @Composable
 fun AddProjectForm(
     existingProject: ProjectEntity? = null,

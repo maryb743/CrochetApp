@@ -24,25 +24,38 @@ import com.example.crochetapp.viewmodel.ProjectViewModel
 
 class MainActivity : FragmentActivity() {
 
-    // Initialise the Room database
+    //initialise room database
     private val database by lazy {
+
         Room.databaseBuilder(
+
             applicationContext,
             AppDatabase::class.java,
             "crochet_database"
-        ).build()
+
+        )
+            //upgrade from ver1 to 2 without changes
+            .addMigrations(AppDatabase.MIGRATION_1_2)
+            .build()
+
     }
 
-    // Connect the repository to the database
+    //connect the repository to the database
     private val repository by lazy {
+
         ProjectRepository(database.projectDataAccess())
+
     }
 
-    // Create the ViewModel
+    //create the ViewModel
     private val projectViewModel: ProjectViewModel by viewModels {
+
         viewModelFactory {
+
             initializer {
+
                 ProjectViewModel(repository)
+
             }
         }
     }
@@ -52,8 +65,11 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
 
         setContent {
+
             CrochetAppTheme {
+
                 AppNavigation(projectViewModel)
+
             }
         }
     }
